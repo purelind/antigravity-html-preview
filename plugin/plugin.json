@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "html-preview",
+  "displayName": "HTML Live Preview",
+  "version": "1.2.0",
+  "description": "Opens .html and .htm files directly as interactive web previews in the right side panel, with one-click Preview, Source, Split, and responsive viewport controls.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build an interactive HTML prototype and give me a clickable .html file link to preview in the side panel",
+    "Create a responsive comparison dashboard as a single-file HTML prototype",
+    "Explain how HTML Live Preview handles .html and .htm files in the side panel"
+  ],
+  "author": {
+    "name": "purelind",
+    "url": "https://github.com/purelind"
+  },
+  "homepage": "https://github.com/purelind/antigravity-html-preview#readme",
+  "repository": "https://github.com/purelind/antigravity-html-preview",
+  "license": "MIT",
+  "keywords": [
+    "html",
+    "preview",
+    "prototype",
+    "diagram",
+    "viewer"
+  ]
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Live Preview 原型交互自检台</title>
+  <style>
+    :root {
+      --bg: oklch(0.15 0.01 255);
+      --surface: oklch(0.2 0.012 255);
+      --border: oklch(1 0 0 / 0.11);
+      --text: oklch(0.96 0.005 255);
+      --muted: oklch(0.7 0.012 255);
+      --accent: oklch(0.75 0.14 220);
+    }
+    [data-theme="light"] {
+      --bg: oklch(0.98 0.004 255);
+      --surface: oklch(1 0 0);
+      --border: oklch(0.2 0.01 255 / 0.12);
+      --text: oklch(0.18 0.01 255);
+      --muted: oklch(0.5 0.012 255);
+      --accent: oklch(0.56 0.16 235);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 24px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; display: grid; gap: 18px; }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .tabs { display: inline-flex; gap: 6px; }
+    button {
+      font: inherit; font-size: 12.5px; font-weight: 500;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    button.active { background: var(--accent); color: #06131f; border-color: transparent; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .tag { font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .card h2 { margin: 8px 0 6px; font-size: 15px; }
+    .card p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .metric { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>HTML Live Preview 已生效</h1>
+        <p class="sub">点击会话中的 <code>.html</code> 链接即可直接在右侧渲染交互原型，顶栏支持切换「分栏 / 源码」与视口缩放。</p>
+      </div>
+      <div class="tabs">
+        <button id="theme-btn" type="button">切换浅色 / 深色</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="tag">01 · Preview First</div>
+        <h2>默认直接看效果</h2>
+        <p>接管所有工作区、Git Worktree 与子 Agent 生成的 <code>.html</code> / <code>.htm</code> 文件打开动作。</p>
+        <div class="metric" id="viewport-readout">-- px</div>
+      </div>
+      <div class="card">
+        <div class="tag">02 · Responsive & Zoom</div>
+        <h2>桌面与手机视口</h2>
+        <p>试试上方工具栏的 <code>1440px / 768px / 390px</code> 与 <code>75%</code> 缩放，窄侧栏也能完整审阅宽屏卡片。</p>
+      </div>
+      <div class="card">
+        <div class="tag">03 · Split & Save</div>
+        <h2>分栏实时改源码</h2>
+        <p>切到「分栏」可直接微调文案或配色，<code>240ms</code> 实时刷新预览并支持 <code>⌘S</code> 保存回本地文件。</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const readout = document.getElementById("viewport-readout");
+    const updateSize = () => { readout.textContent = window.innerWidth + " × " + window.innerHeight + " px"; };
+    window.addEventListener("resize", updateSize);
+    updateSize();
+
+    const btn = document.getElementById("theme-btn");
+    const saved = localStorage.getItem("demo-theme");
+    if (saved === "light") document.documentElement.dataset.theme = "light";
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      document.documentElement.dataset.theme = next === "light" ? "light" : "";
+      localStorage.setItem("demo-theme", next);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "antigravity-html-preview",
+  "version": "1.2.0",
+  "description": "Antigravity MCP Apps plugin that opens .html and .htm files directly as live previews in the right side panel.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/purelind/antigravity-html-preview.git"
+  },
+  "homepage": "https://github.com/purelind/antigravity-html-preview#readme",
+  "author": "purelind (https://github.com/purelind)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "install:local": "node scripts/install-local.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "esbuild": "^0.28.2",
+    "zod": "^4.6.7"
+  }
+}

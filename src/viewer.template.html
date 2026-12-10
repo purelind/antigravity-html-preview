@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Live Preview</title>
+  <style>
+    :root {
+      --bg-primary: var(--color-background-primary, #ffffff);
+      --bg-secondary: var(--color-background-secondary, #f4f5f7);
+      --bg-tertiary: var(--color-background-tertiary, #e9ecef);
+      --text-primary: var(--color-text-primary, #14171f);
+      --text-secondary: var(--color-text-secondary, #5c6470);
+      --border-primary: var(--color-border-primary, rgba(120, 128, 140, 0.22));
+      --ring-primary: var(--color-ring-primary, #0284c7);
+      --danger-bg: var(--color-background-danger, rgba(239, 68, 68, 0.12));
+      --danger-text: var(--color-text-danger, #dc2626);
+      --accent: #0284c7;
+      --font-ui: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif);
+      --font-code: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: var(--color-background-primary, #111318);
+      --bg-secondary: var(--color-background-secondary, #181b22);
+      --bg-tertiary: var(--color-background-tertiary, #222630);
+      --text-primary: var(--color-text-primary, #f1f3f7);
+      --text-secondary: var(--color-text-secondary, #9aa2b1);
+      --border-primary: var(--color-border-primary, rgba(255, 255, 255, 0.11));
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 38px;
+      padding: 4px 10px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-primary);
+      user-select: none;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+
+    .toolbar-left,
+    .toolbar-center,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .toolbar-left {
+      flex: 0 1 auto;
+      min-width: 80px;
+    }
+
+    .file-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .dirty-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+      flex-shrink: 0;
+    }
+
+    .file-meta {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 7px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-primary);
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-weight: 500;
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 120ms ease-out, color 120ms ease-out;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.is-active {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    select.ctrl-select,
+    button.ctrl-btn {
+      appearance: none;
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-primary);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 120ms ease-out, background-color 120ms ease-out;
+    }
+
+    select.ctrl-select {
+      padding-right: 20px;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%),
+        linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
+      background-position: calc(100% - 11px) 10px, calc(100% - 7px) 10px;
+      background-size: 4px 4px, 4px 4px;
+      background-repeat: no-repeat;
+    }
+
+    button.ctrl-btn:hover,
+    select.ctrl-select:hover {
+      background-color: var(--bg-tertiary);
+    }
+
+    button.ctrl-btn:active {
+      transform: scale(0.98);
+    }
+
+    button.ctrl-btn.is-primary {
+      background: var(--accent);
+      color: #08111d;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    button.ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .seg-btn:focus-visible,
+    select.ctrl-select:focus-visible,
+    button.ctrl-btn:focus-visible {
+      outline: 2px solid var(--ring-primary);
+      outline-offset: 1px;
+    }
+
+    .status-banner {
+      padding: 6px 12px;
+      font-size: 12px;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-primary);
+      flex-shrink: 0;
+    }
+
+    .status-banner.is-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .workspace {
+      display: flex;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .preview-pane {
+      position: relative;
+      flex: 1 1 50%;
+      min-width: 0;
+      height: 100%;
+      overflow: auto;
+      background: var(--bg-primary);
+    }
+
+    .preview-pane[data-backdrop="light"] {
+      background: #f8fafc;
+    }
+
+    .preview-pane[data-backdrop="dark"] {
+      background: #0b0e14;
+    }
+
+    .preview-pane.is-device-stage {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 12px;
+      background-image: radial-gradient(var(--border-primary) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .preview-card {
+      width: 100%;
+      height: 100%;
+      flex-shrink: 0;
+    }
+
+    .preview-pane.is-device-stage .preview-card {
+      border-radius: 10px;
+      border: 1px solid var(--border-primary);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      background: #ffffff;
+    }
+
+    .preview-frame {
+      display: block;
+      border: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    .source-pane {
+      flex: 1 1 50%;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-primary);
+    }
+
+    .workspace[data-mode="split"] .source-pane {
+      border-left: 1px solid var(--border-primary);
+    }
+
+    .source-editor {
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 12px 14px;
+      border: 0;
+      resize: none;
+      outline: none;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-code);
+      font-size: 12.5px;
+      line-height: 1.55;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <span id="file-name" class="file-title">HTML Preview</span>
+        <span id="dirty-dot" class="dirty-dot" title="Unsaved source changes" hidden></span>
+        <span id="file-meta" class="file-meta"></span>
+      </div>
+
+      <div class="toolbar-center">
+        <div id="mode-group" class="segmented" role="group" aria-label="View mode">
+          <button type="button" class="seg-btn is-active" data-mode="preview" aria-pressed="true">Preview</button>
+          <button type="button" class="seg-btn" data-mode="split" aria-pressed="false">Split</button>
+          <button type="button" class="seg-btn" data-mode="source" aria-pressed="false">Source</button>
+        </div>
+
+        <div id="viewport-group" class="control-group">
+          <select id="viewport-select" class="ctrl-select" aria-label="Viewport width" title="Viewport width">
+            <option id="opt-viewport-auto" value="auto">Auto</option>
+            <option id="opt-viewport-1440" value="1440">Desktop 1440px</option>
+            <option id="opt-viewport-768" value="768">Tablet 768px</option>
+            <option id="opt-viewport-390" value="390">Mobile 390px</option>
+          </select>
+          <select id="zoom-select" class="ctrl-select" aria-label="Zoom scale" title="Zoom scale">
+            <option value="0.5">50%</option>
+            <option value="0.75">75%</option>
+            <option value="1" selected>100%</option>
+            <option value="1.25">125%</option>
+          </select>
+          <select id="backdrop-select" class="ctrl-select" aria-label="Canvas backdrop" title="Canvas backdrop">
+            <option id="opt-backdrop-auto" value="auto">Backdrop: Auto</option>
+            <option id="opt-backdrop-dark" value="dark">Backdrop: Dark</option>
+            <option id="opt-backdrop-light" value="light">Backdrop: Light</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button type="button" id="btn-reload" class="ctrl-btn" title="Reload HTML from disk">Reload</button>
+        <button type="button" id="btn-copy" class="ctrl-btn" title="Copy HTML source">Copy</button>
+        <button type="button" id="btn-save" class="ctrl-btn is-primary" title="Save changes (Cmd/Ctrl+S)" hidden disabled>Save</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner" hidden></div>
+
+    <main id="workspace" class="workspace" data-mode="preview">
+      <section id="preview-pane" class="preview-pane" data-backdrop="auto" aria-label="HTML Live Preview">
+        <div id="preview-card" class="preview-card">
+          <iframe
+            id="preview-frame"
+            class="preview-frame"
+            title="HTML Live Preview Sandbox"
+            sandbox="allow-scripts allow-forms allow-modals allow-popups"
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="source-pane" class="source-pane" aria-label="HTML Source" hidden>
+        <textarea
+          id="source-editor"
+          class="source-editor"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          aria-label="HTML Source Editor"
+        ></textarea>
+      </section>
+    </main>
+  </div>
+  <!-- __INLINE_VIEWER_BUNDLE__ -->
+</body>
+</html>
