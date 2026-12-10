@@ -6,7 +6,21 @@ In the Antigravity desktop app, clicking a `.md` link opens a rendered preview, 
 
 在 Antigravity 桌面端里，点击 `.md` 会直接渲染预览，但点击工作区或子 Agent Worktree 生成的 `.html` 默认只会打开源码编辑器。这个插件通过官方公开的 `MCP Apps` `file` 接口接管 `.html` / `.htm` 打开动作，点击链接直接在右侧渲染交互页面，顶栏保留一键切回分栏或源码。
 
-## Install
+## Quick install (copy to your Antigravity agent)
+
+Paste this single prompt into an Antigravity conversation and let the agent install and verify it for you:
+
+```text
+Read https://raw.githubusercontent.com/purelind/antigravity-html-preview/main/AGENT_INSTALL.md and install the html-preview plugin into my Antigravity setup, then give me a clickable demo .html link to verify the right-panel live preview.
+```
+
+中文一键安装提示词（直接复制发给你的 Antigravity 会话）：
+
+```text
+请阅读 https://raw.githubusercontent.com/purelind/antigravity-html-preview/main/AGENT_INSTALL.md 并按步骤为我的 Antigravity 安装启用 html-preview 插件，装好后给我一个可点击的测试 .html 链接验证右侧实时预览。
+```
+
+## Manual CLI install
 
 `plugin/` ships prebuilt bundles with zero runtime dependencies, so you do not need `npm install` to use it.
 
