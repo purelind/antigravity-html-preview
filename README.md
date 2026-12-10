@@ -6,6 +6,12 @@ In the Antigravity desktop app, clicking a `.md` link opens a rendered preview, 
 
 在 Antigravity 桌面端里，点击 `.md` 会直接渲染预览，但点击工作区或子 Agent Worktree 生成的 `.html` 默认只会打开源码编辑器。这个插件通过官方公开的 `MCP Apps` `file` 接口接管 `.html` / `.htm` 打开动作，点击链接直接在右侧渲染交互页面，顶栏保留一键切回分栏或源码。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/before-after-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/before-after-light.png" />
+  <img alt="Before and after enabling html-preview in Antigravity App" src="./docs/before-after-light.png" width="100%" />
+</picture>
+
 ## Quick install (copy to your Antigravity agent)
 
 Paste this single prompt into an Antigravity conversation and let the agent install and verify it for you:
