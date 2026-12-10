@@ -579,7 +579,7 @@ export function createHtmlPreviewMcpServer({
   const mcpServer = new Server(
     {
       name: "html-preview",
-      version: "1.2.0",
+      version: "1.2.1",
     },
     {
       capabilities: {

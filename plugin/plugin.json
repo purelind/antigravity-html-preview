@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "html-preview",
   "displayName": "HTML Live Preview",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Opens .html and .htm files directly as interactive web previews in the right side panel, with one-click Preview, Source, Split, and responsive viewport controls.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

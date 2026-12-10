@@ -671,7 +671,15 @@ async function runCompiledViewerHarness({ locale, navLanguage = "en-US" }) {
     head: { appendChild: () => {} },
     body: bodyEl,
     getElementById: (id) => elementsById.get(id) || makeEl(id),
-    querySelectorAll: (sel) => (sel === "[data-mode]" ? modeBtns : []),
+    querySelectorAll: (sel) => {
+      if (sel === "button[data-mode]") return modeBtns;
+      if (sel === "[data-mode]") {
+        const ws = elementsById.get("workspace");
+        ws.dataset.mode = "preview";
+        return [...modeBtns, ws];
+      }
+      return [];
+    },
     createElement: (tag) => makeEl(tag),
     execCommand: () => true,
   };
@@ -727,6 +735,11 @@ test("Layer 1B (Regression): Compiled viewer.html renders en-US and zh-CN hostCo
   assert.equal(enRun.elementsById.get("file-name").textContent, "index.html");
   assert.ok(enRun.elementsById.get("file-meta").textContent.endsWith("lines"));
   assert.equal(enRun.modeBtns[0].textContent, "Preview");
+  assert.equal(
+    enRun.elementsById.get("workspace").textContent,
+    "",
+    "applyI18n must never overwrite main#workspace[data-mode] textContent"
+  );
   assert.equal(enRun.elementsById.get("opt-viewport-auto").textContent, "Auto");
   assert.equal(enRun.elementsById.get("btn-reload").textContent, "Reload");
   assert.equal(enRun.elementsById.get("btn-save").hidden, false);
@@ -750,6 +763,11 @@ test("Layer 1B (Regression): Compiled viewer.html renders en-US and zh-CN hostCo
   assert.equal(zhRun.docEl.lang, "zh-CN");
   assert.ok(zhRun.elementsById.get("file-meta").textContent.endsWith("行"));
   assert.equal(zhRun.modeBtns[0].textContent, "预览");
+  assert.equal(
+    zhRun.elementsById.get("workspace").textContent,
+    "",
+    "applyI18n must never overwrite main#workspace[data-mode] textContent"
+  );
   assert.equal(zhRun.elementsById.get("opt-viewport-auto").textContent, "宽度: 自适应");
   assert.equal(zhRun.elementsById.get("btn-reload").textContent, "刷新");
 });

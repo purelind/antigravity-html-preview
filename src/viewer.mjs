@@ -30,7 +30,7 @@ const els = {
   fileMeta: document.getElementById("file-meta"),
   dirtyDot: document.getElementById("dirty-dot"),
   modeGroup: document.getElementById("mode-group"),
-  modeButtons: Array.from(document.querySelectorAll("[data-mode]")),
+  modeButtons: Array.from(document.querySelectorAll("button[data-mode]")),
   viewportGroup: document.getElementById("viewport-group"),
   viewportSelect: document.getElementById("viewport-select"),
   optViewportAuto: document.getElementById("opt-viewport-auto"),
@@ -54,8 +54,8 @@ const els = {
   statusBanner: document.getElementById("status-banner"),
 };
 
-const app = new App(
-  { name: "HTML Live Preview", version: "1.2.0" },
+  const app = new App(
+  { name: "HTML Live Preview", version: "1.2.1" },
   {},
   { autoResize: false }
 );

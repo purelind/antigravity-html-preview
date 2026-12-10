@@ -1,6 +1,6 @@
 {
   "name": "antigravity-html-preview",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Antigravity MCP Apps plugin that opens .html and .htm files directly as live previews in the right side panel.",
   "license": "MIT",
   "type": "module",
